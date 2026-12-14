@@ -18,8 +18,9 @@ class Graph {
   
   void drawGraph() {
   noFill();
-  line(spr.x2 + 50, spr.yMountingPoint + spr.restingLength, width, spr.yMountingPoint + spr.restingLength);
-  line(spr.x2 + 70, spr.yMountingPoint, spr.x2 + 70, height - 200);
+  spr.restingPosY = spr.yMountingPoint + spr.restingLength + (obj.m * frc.g)/spr.D; //Ruhelage = Fg + Fspann = m * g - (-D) * y = 0 // y = pos.y - Federleange - Decke
+  line(spr.x2 + 70, spr.restingPosY, width, spr.restingPosY);
+  line(spr.x2 + 70, 50, spr.x2 + 70, height - 50);
   
   beginShape();
   for (int i = 0; i < history.size(); i++ ) {
@@ -30,4 +31,5 @@ class Graph {
   }
   endShape();
   }
+ 
 }

@@ -1,7 +1,7 @@
 public class Force {
-  float g;
+  public float g;
   PVector Ftotal = new PVector(0, 0);
-  float damping = 5;
+  float damping = 0;
   
   Force(float g) {
     this.g = g;
@@ -19,4 +19,6 @@ public class Force {
     Ftotal.add(Fspann);
     Ftotal.add(Fdamping);
   }
-}
+  
+
+}    

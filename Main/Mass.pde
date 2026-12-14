@@ -4,7 +4,7 @@ class Mass {
   PVector vy;
   PVector ay;
   float y;
-
+  
   Mass(float m, float startX, float startY) {
     this.m = m;
     this.pos = new PVector(startX, startY);
@@ -29,7 +29,7 @@ class Mass {
 
 
   void drawMass() {
-    fill(50);
+    fill(255);
     stroke(0);
     strokeWeight(2);
     ellipse(pos.x, y, 36, 36);

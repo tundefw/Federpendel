@@ -6,9 +6,18 @@ class Spring {
   public float y2;
   public float gL;
   public float t;
-  public float mountingPointX;
+  public float xMountingPoint;
   public float yMountingPoint = 100;
   public float restingLength;
+  public float restingPosY;
+  
+  
+  float deckeX1;
+  float deckeX2;
+  float deckeY;
+  float deckeY2;
+  float deckeGes;
+  
  
  Spring(float x1, float y1, float D, float restingLength) {
   this.x1 = x1;
@@ -18,7 +27,8 @@ class Spring {
   this.restingLength = restingLength;
   
   this.x2 = this.x1 + this.D*4; //Federbreite in Abhängigkeit von Fedekonstante -> eigentlich pow(this.D, -3)
-  this.mountingPointX = (this.x1 + this.x2) * 0.5;
+  this.xMountingPoint = (this.x1 + this.x2) * 0.5;
+  
  }
  
  
@@ -29,7 +39,7 @@ class Spring {
    y2 = obj.pos.y;
    gL = y2 - y1; //gesamtLaenge = y2-y1;
    beginShape();
-   vertex(mountingPointX, y1);
+   vertex(xMountingPoint, y1);
    vertex(x2, gL / 20 * 2 + y1 - gL/20);
    vertex(x1, gL / 20 * 3 + y1 - gL/20);
    vertex(x2, gL / 20 * 4 + y1 - gL/20);
@@ -52,7 +62,48 @@ class Spring {
    vertex((x2 - x1) / 2 + x1, y2);
    endShape();
    y2 = obj.pos.y;
+   
+   setDecke();
+   drawDecke();
+
+  
+   
  }
+  
+  
+  
+  
+  void setDecke() {
+  deckeX1 = x1 - 30;
+  deckeY = y1 - 20;
+  deckeX2 = x2 + 30;
+  deckeGes = x2 - x1 + 60;
+  deckeY2 = y1;
+  }
+  
+  void drawDecke() {
+  stroke(50);
+  strokeWeight(2);
+  rectMode(CORNERS);
+  rect(deckeX1, deckeY, deckeX2, deckeY2);
+  
+  line(deckeX1 + deckeGes/10*1, deckeY, deckeX1 + deckeGes/10*0, deckeY2);
+  line(deckeX1 + deckeGes/10*2, deckeY, deckeX1 + deckeGes/10*1, deckeY2);
+  line(deckeX1 + deckeGes/10*3, deckeY, deckeX1 + deckeGes/10*2, deckeY2);
+  line(deckeX1 + deckeGes/10*4, deckeY, deckeX1 + deckeGes/10*3, deckeY2);
+  line(deckeX1 + deckeGes/10*5, deckeY, deckeX1 + deckeGes/10*4, deckeY2);
+  line(deckeX1 + deckeGes/10*6, deckeY, deckeX1 + deckeGes/10*5, deckeY2);
+  line(deckeX1 + deckeGes/10*7, deckeY, deckeX1 + deckeGes/10*6, deckeY2);
+  line(deckeX1 + deckeGes/10*8, deckeY, deckeX1 + deckeGes/10*7, deckeY2);
+  line(deckeX1 + deckeGes/10*9, deckeY, deckeX1 + deckeGes/10*8, deckeY2);
+  line(deckeX1 + deckeGes/10*10, deckeY, deckeX1 + deckeGes/10*9, deckeY2);
+  }
+  
+  
+  
+  
+  
+  
   
   /*
 void drawSpring(float x1, float y1, float x2, float y2) {
